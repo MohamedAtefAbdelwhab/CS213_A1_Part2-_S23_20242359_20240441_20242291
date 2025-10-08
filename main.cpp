@@ -3,7 +3,6 @@
 #include <iostream>
 using namespace std;
 
-// Function prototypes
 void invert_q3(Image& img);
 Image rotate_q6(Image& img, int angle);
 void frame_q9(Image& img, int type);
