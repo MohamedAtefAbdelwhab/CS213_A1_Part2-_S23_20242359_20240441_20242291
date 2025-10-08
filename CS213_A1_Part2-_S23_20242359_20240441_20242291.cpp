@@ -155,29 +155,34 @@ void filter1(Image &img)
     }
     cout << "Grayscale filter applied successfully!\n";
 }
+void filter8() {
+    string name;
+    cout << "Enter the image name: ";
+    cin >> name;
 
-void fliter8(Image &img)
-{
-    int Wx, Wy, Hx, Hy;
-    cout << "Enter crop coordinates (Wx Wy Hx Hy): ";
-    cin >> Wx >> Wy >> Hx >> Hy;
+    Image img(name);
 
-    int new_width = Hx - Wx;
-    int new_height = Hy - Wy;
-    Image cropped(new_width, new_height);
+    int x, y, w, h;
+    cout << "Enter starting point (x y) and crop size (w h): ";
+    cin >> x >> y >> w >> h;
 
-    for (int i = Wx; i < Hx; i++)
-    {
-        for (int j = Wy; j < Hy; j++)
-        {
-            for (int k = 0; k < 3; k++)
-            {
-                cropped(i - Wx, j - Wy, k) = img(i, j, k);
+    if (x + w > img.width) w = img.width - x;
+    if (y + h > img.height) h = img.height - y;
+
+    Image cropped(w, h);
+
+    for (int i = 0; i < w; i++) {
+        for (int j = 0; j < h; j++) {
+            for (int k = 0; k < img.channels; k++) {
+                cropped(i, j, k) = img(x + i, y + j, k);
             }
         }
     }
-    img = cropped;
-    cout << "Crop filter applied successfully!\n";
+
+    cropped.saveImage("cropped_img.jpg");
+    cout << "✅ Crop filter applied successfully!\n";
+
+
 }
 
 void q2(Image &img)
@@ -587,4 +592,5 @@ int main()
         }
 
     } while (choice != 0);
+
 }
