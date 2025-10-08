@@ -5,8 +5,8 @@ using namespace std;
 
 /*
     1 - Moumen Khaled Mahmoud      20242349     q3,6,9,12       section 3
-    2- Mazen Ahmed Fathy           20240441     q1,4,8,10       section 34
-    3- Mohamed Atef Abdelwahab     20242291     q2,5,7,11,13 bonus   section 23
+    2- Mazen Ahmed Fathy           20240441     q1,4,7,10       section 34
+    3- Mohamed Atef Abdelwahab     20242291     q2,5,8,11,13 bonus   section 23
 */
 
 // Function prototypes
@@ -594,3 +594,4 @@ int main()
     } while (choice != 0);
 
 }
+
