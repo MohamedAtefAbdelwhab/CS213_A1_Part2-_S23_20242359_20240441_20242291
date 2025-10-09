@@ -11,6 +11,7 @@ using namespace std;
 /*  
 youtube link:https://youtu.be/84W4fA73zTE
 github link:https://github.com/MohamedAtefAbdelwhab/CS213_A1_Part2-_S23_20242359_20240441_20242291.git
+.docx link: https://docs.google.com/document/d/17o8wQQ9PBDeOnaB9mVRRbUU6anh6HmIu/edit?usp=sharing&ouid=118164444439651458613&rtpof=true&sd=true
 
 */
 // Function prototypes
@@ -612,9 +613,4 @@ int main()
         }
 
     } while (choice != 0);
-
-
-    } while (choice != 0);
 }
-
-
