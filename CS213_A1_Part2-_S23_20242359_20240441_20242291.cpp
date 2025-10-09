@@ -155,13 +155,7 @@ void filter1(Image& img)
     cout << "Grayscale filter applied successfully!\n";
 }
 
-void filter8() {
-    string name;
-    cout << "Enter the image name: ";
-    cin >> name;
-
-    Image img(name);
-
+void filter8(Image& img) {
     int x, y, w, h;
     cout << "Enter starting point (x y) and crop size (w h): ";
     cin >> x >> y >> w >> h;
@@ -179,10 +173,8 @@ void filter8() {
         }
     }
 
-    cropped.saveImage("cropped_img.jpg");
+    img = cropped;
     cout << "✅ Crop filter applied successfully!\n";
-
-
 }
 
 void q2(Image& img)
@@ -615,4 +607,8 @@ int main()
         }
 
     } while (choice != 0);
+
+
+    } while (choice != 0);
 }
+
