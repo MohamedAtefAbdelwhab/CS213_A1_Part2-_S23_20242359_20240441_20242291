@@ -8,23 +8,22 @@ using namespace std;
     2- Mazen Ahmed Fathy           20240441     q1,4,7,10       section 34
     3- Mohamed Atef Abdelwahab     20242291     q2,5,8,11,13 bonus   section 23
 */
-
 // Function prototypes
-void invert_q3(Image &img);
-Image rotate_q6(Image &img, int angle);
-void frame_q9(Image &img, int type);
-void blur_q12(Image &img, int r);
-void filter1(Image &img);  // Grayscale
-void fliter8(Image &img);  // Crop
-void q2(Image &img);       // Black & White
-void q5(Image &img);       // Flip
-void q7(Image &img);       // Darken and Lighten
-void q11(Image &img);      // Resize
-void filter4(Image &img);  // Merge
-void filter10(Image &img); // Edge Detection
-void q13(Image &img);
+void invert_q3(Image& img);
+Image rotate_q6(Image& img, int angle);
+void frame_q9(Image& img, int type);
+void blur_q12(Image& img, int r);
+void filter1(Image& img);  // Grayscale
+void filter8(Image& img);  // Crop
+void q2(Image& img);       // Black & White
+void q5(Image& img);       // Flip
+void q7(Image& img);       // Darken and Lighten
+void q11(Image& img);      // Resize
+void filter4(Image& img);  // Merge
+void filter10(Image& img); // Edge Detection
+void q13(Image& img);
 
-void invert_q3(Image &img)
+void invert_q3(Image& img)
 {
     for (int i = 0; i < img.width * img.height * 3; i++)
     {
@@ -32,7 +31,7 @@ void invert_q3(Image &img)
     }
 }
 
-Image rotate_q6(Image &img, int angle)
+Image rotate_q6(Image& img, int angle)
 {
     int w = img.width, h = img.height;
     Image result(h, w);
@@ -70,7 +69,7 @@ Image rotate_q6(Image &img, int angle)
     return result;
 }
 
-void frame_q9(Image &img, int type)
+void frame_q9(Image& img, int type)
 {
     int t = 30;
     Image framed(img.width + 2 * t, img.height + 2 * t);
@@ -106,7 +105,7 @@ void frame_q9(Image &img, int type)
     img = framed;
 }
 
-void blur_q12(Image &img, int r)
+void blur_q12(Image& img, int r)
 {
     Image temp(img.width, img.height);
     for (int y = 0; y < img.height; y++)
@@ -136,7 +135,7 @@ void blur_q12(Image &img, int r)
     img = temp;
 }
 
-void filter1(Image &img)
+void filter1(Image& img)
 {
     for (int i = 0; i < img.width; i++)
     {
@@ -155,6 +154,7 @@ void filter1(Image &img)
     }
     cout << "Grayscale filter applied successfully!\n";
 }
+
 void filter8() {
     string name;
     cout << "Enter the image name: ";
@@ -185,7 +185,7 @@ void filter8() {
 
 }
 
-void q2(Image &img)
+void q2(Image& img)
 {
     for (int i = 0; i < img.width; i++)
     {
@@ -208,7 +208,7 @@ void q2(Image &img)
     cout << "Black & White filter applied successfully!\n";
 }
 
-void q5(Image &img)
+void q5(Image& img)
 {
     char flip_dir;
     cout << "Enter flip direction (h for horizontal, v for vertical): ";
@@ -237,7 +237,7 @@ void q5(Image &img)
     cout << "Flip filter applied successfully!\n";
 }
 
-void q7(Image &img)
+void q7(Image& img)
 {
     int light_or_dark;
     cout << "Choose brightness option (0 = lighten, 1 = darken): ";
@@ -252,11 +252,11 @@ void q7(Image &img)
                 int light = 0;
                 if (light_or_dark)
                 {
-                    light = 0.5 * img(i, j, k); // darken
+                    light = 0.5 * img(i, j, k);
                 }
                 else
                 {
-                    light = 1.5 * img(i, j, k); // lighten
+                    light = 1.5 * img(i, j, k);
                 }
                 if (light > 255)
                     light = 255;
@@ -269,7 +269,7 @@ void q7(Image &img)
     cout << "Brightness filter applied successfully!\n";
 }
 
-void q11(Image &img)
+void q11(Image& img)
 {
     int new_width, new_height;
     cout << "Enter new width: ";
@@ -301,7 +301,7 @@ void q11(Image &img)
     cout << "Resize filter applied successfully!\n";
 }
 
-void filter4(Image &img)
+void filter4(Image& img)
 {
     string filename2;
     cout << "Enter second image name to merge with: ";
@@ -374,7 +374,7 @@ void filter4(Image &img)
     cout << "Merge filter applied successfully!\n";
 }
 
-void filter10(Image &img)
+void filter10(Image& img)
 {
     for (int i = 0; i < img.width; i++)
     {
@@ -427,7 +427,7 @@ void filter10(Image &img)
  Name :Mohamed Atef Abdelwhab Abdelmotalb
  ID:20242291
  */
-void q13(Image &img)
+void q13(Image& img)
 {
     float factor_r = 1.3;
     float factor_g = 1.3;
@@ -524,7 +524,7 @@ int main()
             image_modified = true;
             break;
         case 8:
-            fliter8(img);
+            filter8(img);
             image_modified = true;
             break;
         case 9:
@@ -582,16 +582,37 @@ int main()
             {
                 if (image_modified)
                 {
-                    cout << "Enter output filename with extension: ";
-                    cin >> output_filename;
-                    img.saveImage(output_filename);
-                    cout << "Image saved as: " << output_filename << endl;
+                    char save_choice;
+                    bool valid_input = false;
+
+                    while (!valid_input)
+                    {
+                        cout << "Do you want to save changes to the original image? (y/n): ";
+                        cin >> save_choice;
+
+                        if (save_choice == 'y' || save_choice == 'Y')
+                        {
+                            img.saveImage(input_filename);
+                            cout << "Changes saved to original image: " << input_filename << endl;
+                            valid_input = true;
+                        }
+                        else if (save_choice == 'n' || save_choice == 'N')
+                        {
+                            cout << "Enter output filename with extension: ";
+                            cin >> output_filename;
+                            img.saveImage(output_filename);
+                            cout << "Image saved as: " << output_filename << endl;
+                            valid_input = true;
+                        }
+                        else
+                        {
+                            cout << "Invalid input! Please enter 'y' for yes or 'n' for no." << endl;
+                        }
+                    }
                 }
                 choice = 0;
             }
         }
 
     } while (choice != 0);
-
 }
-
