@@ -8,6 +8,11 @@ using namespace std;
     2- Mazen Ahmed Fathy           20240441     q1,4,7,10       section 34
     3- Mohamed Atef Abdelwahab     20242291     q2,5,8,11,13 bonus   section 23
 */
+/*  
+youtube link:https://youtu.be/84W4fA73zTE
+github link:https://github.com/MohamedAtefAbdelwhab/CS213_A1_Part2-_S23_20242359_20240441_20242291.git
+
+*/
 // Function prototypes
 void invert_q3(Image& img);
 Image rotate_q6(Image& img, int angle);
@@ -611,4 +616,5 @@ int main()
 
     } while (choice != 0);
 }
+
 
